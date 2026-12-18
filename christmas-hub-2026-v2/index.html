@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Hub 2026 — The Magic Begins Now</title>
+  <meta name="description" content="Send personalized animated Christmas & New Year 2027 wish links, play Secret Santa & party games, listen to holiday playlists, and shop curated gifts under $25." />
+  <meta property="og:title" content="Christmas Hub 2026 — The Magic Begins Now" />
+  <meta property="og:description" content="Tap to open your personalized holiday surprise, play party games, and explore curated gifts under $25." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0c0a;
+      --surface: #151310;
+      --surface-alt: #1b1814;
+      --border: rgba(200, 169, 110, 0.22);
+      --border-strong: rgba(200, 169, 110, 0.48);
+      --gold: #c8a96e;
+      --ivory: #f5f0e6;
+      --muted: #b0a695;
+      --crimson: #7f1d1d;
+      --emerald: #132a1e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--ivory);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13, 12, 10, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    nav { display: flex; gap: 1.5rem; align-items: center; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    nav a:hover { color: var(--gold); transition: color 0.2s; }
+    .audio-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .audio-btn:hover { background: var(--gold); color: var(--bg); }
+
+    /* Ad Slot */
+    .ad-slot {
+      max-width: 1120px;
+      margin: 1.5rem auto;
+      padding: 0.9rem;
+      border: 1px dashed var(--border-strong);
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 5rem 1.5rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 7.5vw, 6.2rem);
+      line-height: 0.98;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero p {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 2.2rem;
+    }
+    .countdown {
+      display: flex;
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+      padding: 1rem 2rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .countdown div span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .countdown div small {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .btn-primary, .btn-outline {
+      display: inline-block;
+      padding: 0.85rem 1.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg);
+      border: 1px solid var(--gold);
+      font-weight: 500;
+    }
+    .btn-primary:hover { background: var(--ivory); border-color: var(--ivory); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ivory);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Marquee */
+    .marquee {
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+      background: var(--surface);
+      white-space: nowrap;
+      position: relative;
+      z-index: 2;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: scrollMarquee 26s linear infinite;
+      font-size: 0.75rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.8rem;
+    }
+    .section-head h2 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.05;
+    }
+    .section-num {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* Viral Wishing Box */
+    .wish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem;
+    }
+    .card label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0.9rem 0 0.35rem;
+    }
+    .card input, .card textarea, .card select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ivory);
+      padding: 0.75rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .card input:focus, .card textarea:focus, .card select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .gift-reveal {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: radial-gradient(circle at top, rgba(200,169,110,0.12), transparent 65%), var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+    }
+    .gift-emoji { font-size: 4rem; display: inline-block; transition: transform 0.3s; }
+    .gift-reveal:hover .gift-emoji { transform: scale(1.12) rotate(-4deg); }
+
+    /* Carousel */
+    .carousel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .carousel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .carousel-controls button {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--ivory);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      margin-left: 0.5rem;
+    }
+    .carousel-controls button:hover { background: var(--gold); color: var(--bg); }
+
+    /* Advent Calendar */
+    .advent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .advent-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .advent-box:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .advent-box .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      color: var(--gold);
+    }
+    .advent-box.opened {
+      background: var(--emerald);
+      border-color: var(--gold);
+    }
+
+    /* Gift Finder & Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+    .filter-bar input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ivory);
+      padding: 0.7rem 1rem;
+    }
+    .chip {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--ivory);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .chip.active, .chip:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+    .gift-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .gift-thumb {
+      height: 110px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gift-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Printable Certificate & Voucher */
+    .printable-box {
+      background: #f5f0e6;
+      color: #151310;
+      border: 4px double #8a6d3b;
+      padding: 2.2rem;
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+    .printable-box h3 { font-size: 2rem; color: #7f1d1d; margin-bottom: 0.5rem; }
+
+    /* Bingo Grid */
+    .bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-top: 1rem;
+    }
+    .bingo-cell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.35rem;
+      font-size: 0.72rem;
+      text-align: center;
+      cursor: pointer;
+    }
+    .bingo-cell.marked { background: var(--gold); color: var(--bg); font-weight: 600; }
+
+    /* Wheel */
+    .wheel-wrap { text-align: center; }
+    #movie-wheel { border: 2px solid var(--gold); border-radius: 50%; max-width: 100%; }
+
+    /* Digital Pack Banner */
+    .pack-banner {
+      background: linear-gradient(135deg, #1a1611, #261e14);
+      border: 1px solid var(--gold);
+      padding: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 720px) {
+      nav a { display: none; }
+      header { padding: 0.9rem 1.2rem; }
+      .countdown { gap: 1rem; padding: 0.8rem 1.2rem; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      .print-active, .print-active * { visibility: visible; }
+      .print-active {
+        position: fixed;
+        inset: 0;
+        background: #ffffff !important;
+        color: #111111 !important;
+        padding: 2rem;
+      }
+    }
+  
+    /* === Fancy Red Icy Christmas Cursor & Trail === */
+    @media (hover: hover) and (pointer: fine) {
+      body, a, button, input, select, textarea { cursor: none !important; }
+    }
+    .xmas-cursor-dot {
+      position: fixed; top: 0; left: 0; width: 10px; height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 10%, #ff3b4f 65%, #b91c1c 100%);
+      box-shadow: 0 0 12px #ff3b4f, 0 0 24px rgba(186, 230, 253, 0.9);
+      pointer-events: none; z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s ease, width 0.18s ease, height 0.18s ease, background 0.18s ease;
+    }
+    .xmas-cursor-ring {
+      position: fixed; top: 0; left: 0; width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(186, 230, 253, 0.85);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.55), inset 0 0 8px rgba(186, 230, 253, 0.45);
+      pointer-events: none; z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .xmas-cursor-ring.is-hovering {
+      width: 48px; height: 48px;
+      border-color: #ff4d5a;
+      background: rgba(255, 77, 90, 0.12);
+    }
+    .xmas-cursor-particle {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99997;
+      user-select: none; font-size: 13px; line-height: 1;
+      text-shadow: 0 0 8px rgba(186, 230, 253, 0.95), 0 0 14px rgba(239, 68, 68, 0.8);
+      animation: xmasParticleFade 0.85s ease-out forwards;
+    }
+    @keyframes xmasParticleFade {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, calc(-50% + 26px)) scale(0.25) rotate(120deg); }
+    }
+    .xmas-cursor-burst {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99997;
+      width: 6px; height: 6px; border-radius: 50%;
+      animation: xmasBurst 0.55s ease-out forwards;
+    }
+    @keyframes xmasBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .xmas-cursor-dot, .xmas-cursor-ring { display: none !important; }
+    }
+    /* === Digital Pack Modal === */
+    .pack-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(5, 10, 18, 0.78);
+      backdrop-filter: blur(8px); z-index: 10000;
+      display: none; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .pack-modal-backdrop.open { display: flex; }
+    .pack-modal {
+      width: 100%; max-width: 480px; border-radius: 16px;
+      background: linear-gradient(155deg, #151c2c 0%, #0d121d 100%);
+      border: 1px solid rgba(186, 230, 253, 0.25);
+      padding: 1.75rem; color: #f8fafc;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .pack-modal h3 { margin: 0 0 0.5rem; font-size: 1.35rem; color: #fde68a; }
+    .pack-modal p { font-size: 0.92rem; line-height: 1.55; color: #cbd5e1; margin: 0 0 1rem; }
+    .pack-modal ul { margin: 0 0 1.25rem; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.9rem; line-height: 1.65; }
+    .pack-modal-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <header>
+    <div class="logo">Christmas Hub</div>
+    <nav>
+      <a href="#wish">Wishes</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#gifts">Gifts</a>
+      <a href="#tools">Party Tools</a>
+      <button class="audio-btn" id="audio-toggle">Play Carol</button>
+    </nav>
+  </header>
+
+  <div class="ad-slot">
+    Ad Slot 01 — Replace this container with your Google AdSense, Monetag, or Adsterra banner code
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Holiday Edit &bull; 2026</div>
+    <h1>The Magic<br />Begins Now</h1>
+    <p>Send a personalized animated Christmas wish link, spin the holiday movie wheel, match Secret Santa names, and discover curated gifts under $25.</p>
+
+    <div class="countdown" id="countdown">
+      <div><span id="cd-days">00</span><small>Days</small></div>
+      <div><span id="cd-hours">00</span><small>Hours</small></div>
+      <div><span id="cd-mins">00</span><small>Mins</small></div>
+      <div><span id="cd-secs">00</span><small>Secs</small></div>
+    </div>
+
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+      <a href="#wish" class="btn-primary">Create Your Wish Link</a>
+      <a href="#gifts" class="btn-outline">Shop Under $25</a>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      PERSONALIZED WISH LINKS &nbsp;&bull;&nbsp; SECRET SANTA GENERATOR &nbsp;&bull;&nbsp; AFFORDABLE GIFTS UNDER $25 &nbsp;&bull;&nbsp; PRINTABLE PARTY GAMES &nbsp;&bull;&nbsp; SANTA TRACKER &nbsp;&bull;&nbsp; HOLIDAY MOVIE WHEEL &nbsp;&bull;&nbsp;
+      PERSONALIZED WISH LINKS &nbsp;&bull;&nbsp; SECRET SANTA GENERATOR &nbsp;&bull;&nbsp; AFFORDABLE GIFTS UNDER $25 &nbsp;&bull;&nbsp; PRINTABLE PARTY GAMES &nbsp;&bull;&nbsp; SANTA TRACKER &nbsp;&bull;&nbsp; HOLIDAY MOVIE WHEEL &nbsp;&bull;&nbsp;
+    </div>
+  </div>
+
+  <!-- 01: Viral Wishing Section -->
+  <section id="wish">
+    <div class="section-head">
+      <div>
+        <div class="section-num">01 / Viral Loop</div>
+        <h2>Personalized Holiday Wish</h2>
+      </div>
+    </div>
+
+    <div class="wish-grid">
+      <div class="gift-reveal" id="gift-box">
+        <div class="gift-emoji" id="gift-emoji">🎁</div>
+        <h3 style="font-size:2rem; margin:0.75rem 0;" id="wish-display-title">Tap to Open Your Gift</h3>
+        <p style="color:var(--muted);" id="wish-display-msg">Someone sent you a special Christmas 2026 surprise.</p>
+        <p style="color:var(--gold); margin-top:0.8rem; font-size:0.85rem; letter-spacing:0.12em; text-transform:uppercase;" id="wish-display-from">From: Christmas Hub</p>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1.7rem;">Make Your Own Link</h3>
+        <label for="sender-name">Your Name</label>
+        <input type="text" id="sender-name" placeholder="e.g., Alex or Sarah" />
+        <label for="sender-msg">Custom Message</label>
+        <textarea id="sender-msg" rows="2" placeholder="Wishing you warmth, joy, and cozy nights!"></textarea>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.25rem;">
+          <button class="btn-primary" id="generate-link-btn">Copy Share Link</button>
+          <a class="btn-outline" id="whatsapp-share-btn" href="https://wa.me/" target="_blank" rel="noopener">Share on WhatsApp</a>
+          <a class="btn-outline" id="telegram-share-btn" href="https://t.me/share/url" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn-outline" id="twitter-share-btn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Share on X</a>
+        </div>
+        <p id="link-feedback" style="font-size:0.8rem; color:var(--gold); margin-top:0.75rem;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02: Carousel Showcase -->
+  <section>
+    <div class="section-head">
+      <div>
+        <div class="section-num">02 / Selection</div>
+        <h2>Featured Holiday Tools</h2>
+      </div>
+    </div>
+    <div class="carousel-box">
+      <div class="carousel-top">
+        <span class="section-num" id="carousel-counter">01 / 05</span>
+        <div class="carousel-controls">
+          <button id="prev-slide" aria-label="Previous">&larr;</button>
+          <button id="next-slide" aria-label="Next">&rarr;</button>
+        </div>
+      </div>
+      <h3 style="font-size:2.2rem;" id="carousel-title">Secret Santa Matcher</h3>
+      <p style="color:var(--muted); max-width:650px;" id="carousel-desc">Enter your friends' names and instantly generate fair pairings with a clean budget suggestion.</p>
+      <div><a href="#tools" class="btn-outline" id="carousel-link">Explore Tool &rarr;</a></div>
+    </div>
+  </section>
+
+  <!-- 03: Advent Calendar -->
+  <section id="calendar">
+    <div class="section-head">
+      <div>
+        <div class="section-num">03 / Christmas Calendar</div>
+        <h2>Open a Daily Box</h2>
+      </div>
+    </div>
+    <div class="advent-grid" id="advent-grid"></div>
+    <p id="advent-message" style="margin-top:1.5rem; color:var(--gold); font-style:italic; min-height:1.5rem;"></p>
+  </section>
+
+  <!-- 04: Smart Budget Gift Finder -->
+  <section id="gifts">
+    <div class="section-head">
+      <div>
+        <div class="section-num">04 / Affordable Picks</div>
+        <h2>Smart Budget Gift Finder</h2>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="gift-search" placeholder="Search gifts (e.g., LEGO, mug, speaker, candle, charger)..." />
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="under10">Under $10</button>
+      <button class="chip" data-filter="10to20">$10 – $20</button>
+      <button class="chip" data-filter="20to25">$20 – $25</button>
+    </div>
+
+    <div class="gift-grid" id="gift-grid"></div>
+  </section>
+
+  <!-- Digital Product Banner -->
+  <section>
+    <div class="pack-banner">
+      <div>
+        <div class="eyebrow" style="margin-bottom:0.4rem;">Instant Digital Download</div>
+        <h2 style="font-size:2.2rem;">Printable Christmas Party Pack</h2>
+        <p style="color:var(--muted); margin-top:0.35rem;">Trivia sheets, Scavenger Hunt, Charades deck, Bingo cards &amp; IOU gift vouchers — print at home in 2 minutes.</p>
+      </div>
+      <div style="text-align:right;">
+        <div class="serif" style="font-size:2.2rem; color:var(--gold); margin-bottom:0.5rem;">$2.99</div>
+        <a href="javascript:void(0)" id="open-pack-modal-btn" onclick="openPackModal()" class="btn-primary" target="_blank" rel="noopener">Get Instant Access</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05: Interactive Tools Suite -->
+  <section id="tools">
+    <div class="section-head">
+      <div>
+        <div class="section-num">05 / Interactive Suite</div>
+        <h2>Games, Trackers &amp; Planning</h2>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="chip active" data-tab="party">Party Games</button>
+      <button class="chip" data-tab="santa">Secret Santa &amp; IOU</button>
+      <button class="chip" data-tab="kids">Kids Corner</button>
+      <button class="chip" data-tab="hosting">Hosting Calc</button>
+      <button class="chip" data-tab="movies">Movies &amp; Music</button>
+    </div>
+
+    <!-- Tab 1: Party Games -->
+    <div class="tab-panel active" id="tab-party">
+      <div class="wish-grid">
+        <div class="card">
+          <h3 style="font-size:1.7rem;">Charades 60s Timer</h3>
+          <p id="charades-word" style="font-size:1.4rem; color:var(--gold); margin:1rem 0;">Click button for a word</p>
+          <p id="charades-timer" style="font-size:1.1rem; margin-bottom:1rem;">Time: 60s</p>
+          <button class="btn-primary" id="new-charades-btn">New Word &amp; Start</button>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.7rem;">Quick Holiday Trivia</h3>
+          <p id="trivia-q" style="margin:0.8rem 0;"></p>
+          <div id="trivia-opts" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+          <p id="trivia-score" style="margin-top:0.8rem; color:var(--gold); font-size:0.85rem;">Score: 0</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1.5rem;">
+        <h3 style="font-size:1.7rem;">Interactive Holiday Bingo</h3>
+        <div class="bingo-grid" id="bingo-grid"></div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Secret Santa & IOU -->
+    <div class="tab-panel" id="tab-santa">
+      <div class="wish-grid">
+        <div class="card">
+          <h3 style="font-size:1.7rem;">Secret Santa Matcher</h3>
+          <label for="santa-names">Names (one per line)</label>
+          <textarea id="santa-names" rows="4" placeholder="Alex&#10;Emily&#10;Marcus&#10;Chloe&#10;David"></textarea>
+          <button class="btn-primary" id="match-santa-btn" style="margin-top:1rem;">Match Names</button>
+          <div id="santa-results" style="margin-top:1rem; font-size:0.9rem; color:var(--gold);"></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.7rem;">Printable IOU Gift Voucher</h3>
+          <label for="iou-to">To</label>
+          <input type="text" id="iou-to" placeholder="Sarah" />
+          <label for="iou-gift">Gift On The Way</label>
+          <input type="text" id="iou-gift" placeholder="Wireless Headphones (Arriving Dec 28)" />
+          <div class="printable-box" id="iou-preview">
+            <h3>Holiday IOU Voucher</h3>
+            <p>This entitles <strong id="iou-to-out">Sarah</strong> to:</p>
+            <p style="font-size:1.25rem; margin:0.75rem 0;" id="iou-gift-out">A Special Gift on the Way</p>
+            <small>Merry Christmas 2026!</small>
+          </div>
+          <button class="btn-outline" style="margin-top:1rem;" onclick="printElement('iou-preview')">Print Voucher</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Kids Corner -->
+    <div class="tab-panel" id="tab-kids">
+      <div class="wish-grid">
+        <div class="card">
+          <h3 style="font-size:1.7rem;">Santa Tracker</h3>
+          <p id="santa-status" style="margin:1rem 0; color:var(--gold);">Currently at the North Pole Workshop — preparing sleigh checks.</p>
+          <button class="btn-primary" id="update-tracker-btn">Refresh Live Location</button>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.7rem;">Official Nice List Certificate</h3>
+          <label for="nice-name">Child's Name</label>
+          <input type="text" id="nice-name" placeholder="Chloe Miller" />
+          <div class="printable-box" id="nice-preview">
+            <h3>Official Nice List</h3>
+            <p>This certifies that</p>
+            <p style="font-size:1.6rem; font-family:'Cormorant Garamond',serif; margin:0.6rem 0;" id="nice-name-out">Chloe Miller</p>
+            <p>has been officially verified for Christmas 2026!</p>
+            <small>&mdash; Santa Claus, North Pole</small>
+          </div>
+          <button class="btn-outline" style="margin-top:1rem;" onclick="printElement('nice-preview')">Print Certificate</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Hosting Calc -->
+    <div class="tab-panel" id="tab-hosting">
+      <div class="card">
+        <h3 style="font-size:1.7rem;">Christmas Dinner &amp; Drink Calculator</h3>
+        <label for="guest-count">Number of Guests</label>
+        <input type="number" id="guest-count" value="8" min="1" max="100" style="max-width:180px;" />
+        <div id="hosting-output" style="margin-top:1.25rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem;"></div>
+      </div>
+    </div>
+
+    <!-- Tab 5: Movies & Music -->
+    <div class="tab-panel" id="tab-movies">
+      <div class="wish-grid">
+        <div class="card wheel-wrap">
+          <h3 style="font-size:1.7rem; margin-bottom:1rem;">Movie Spin-the-Wheel</h3>
+          <canvas id="movie-wheel" width="280" height="280"></canvas>
+          <div style="margin-top:1rem;">
+            <button class="btn-primary" id="spin-wheel-btn">Spin for a Movie</button>
+          </div>
+          <p id="movie-result" style="margin-top:0.85rem; color:var(--gold); font-size:1.1rem;"></p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.7rem;">Curated Holiday Playlists</h3>
+          <p style="color:var(--muted); margin:0.8rem 0;">Swap these links with your Spotify or YouTube playlists:</p>
+          <div style="display:flex; flex-direction:column; gap:0.75rem; margin-top:1rem;">
+            <a href="https://open.spotify.com/search/cozy%20lofi%20christmas" target="_blank" rel="noopener" class="btn-outline">Cozy Lo-Fi Christmas &rarr;</a>
+            <a href="https://open.spotify.com/search/christmas%20classics" target="_blank" rel="noopener" class="btn-outline">Classic Holiday Hits &rarr;</a>
+            <a href="https://open.spotify.com/search/christmas%20party%20hits" target="_blank" rel="noopener" class="btn-outline">Upbeat Party Remixes &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot">
+    Ad Slot 02 — Replace this container with your Google AdSense, Monetag, or Adsterra banner code
+  </div>
+
+  <footer>
+    &copy; 2026 Christmas Hub &bull; As an Amazon Associate I earn from qualifying purchases.
+  </footer>
+
+  <script>
+    // --- Snow Canvas ---
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.8,
+        s: Math.random() * 0.8 + 0.3
+      }));
+    }
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(245,240,230,0.55)';
+      flakes.forEach(f => {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+        f.y += f.s;
+        if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+      });
+      requestAnimationFrame(drawSnow);
+    }
+    window.addEventListener('resize', resizeSnow);
+    resizeSnow(); drawSnow();
+
+    // --- Countdown ---
+    function updateCountdown() {
+      const target = new Date('December 25, 2026 00:00:00').getTime();
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000); updateCountdown();
+
+    // --- Web Audio Jingle Bells ---
+    let audioPlaying = false;
+    let audioCtx, timerId;
+    const notes = [329.63,329.63,329.63, 329.63,329.63,329.63, 329.63,392,261.63,293.66,329.63];
+    document.getElementById('audio-toggle').addEventListener('click', function() {
+      if (!audioPlaying) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let i = 0;
+        timerId = setInterval(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = notes[i % notes.length];
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.35);
+          i++;
+        }, 420);
+        audioPlaying = true; this.textContent = 'Stop Carol';
+      } else {
+        clearInterval(timerId); audioPlaying = false; this.textContent = 'Play Carol';
+      }
+    });
+
+    // --- URL Personalization ---
+    const params = new URLSearchParams(window.location.search);
+    const fromParam = params.get('from');
+    const msgParam = params.get('msg');
+    if (fromParam) document.getElementById('wish-display-from').textContent = 'From: ' + fromParam;
+    if (msgParam) document.getElementById('wish-display-msg').textContent = msgParam;
+
+    document.getElementById('gift-box').addEventListener('click', () => {
+      document.getElementById('gift-emoji').textContent = '🎉';
+      document.getElementById('wish-display-title').textContent = 'Merry Christmas 2026!';
+    });
+
+    function buildWishUrl() {
+      const name = encodeURIComponent(document.getElementById('sender-name').value.trim() || 'Alex');
+      const msg = encodeURIComponent(document.getElementById('sender-msg').value.trim() || 'Wishing you warmth, joy, and cozy nights!');
+      return window.location.origin + window.location.pathname + `?from=${name}&msg=${msg}`;
+    }
+
+    function updateAllShareLinks() {
+      const url = buildWishUrl();
+      const text = 'Open your Christmas surprise! ';
+      const wa = document.getElementById('whatsapp-share-btn');
+      const tg = document.getElementById('telegram-share-btn');
+      const tw = document.getElementById('twitter-share-btn');
+      if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(text + url);
+      if (tg) tg.href = 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+      if (tw) tw.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+      return url;
+    }
+
+    document.getElementById('generate-link-btn').addEventListener('click', () => {
+      const url = updateAllShareLinks();
+      navigator.clipboard?.writeText(url);
+      document.getElementById('link-feedback').textContent = 'Copied! Share: ' + url;
+    });
+
+    ['sender-name', 'sender-msg'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', updateAllShareLinks);
+    });
+    ['whatsapp-share-btn', 'telegram-share-btn', 'twitter-share-btn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', updateAllShareLinks);
+    });
+    updateAllShareLinks();
+
+    // --- Carousel ---
+    const slides = [
+      { title: 'Secret Santa Matcher', desc: 'Enter your friends’ names and instantly generate fair pairings with a clean budget suggestion.', href: '#tools' },
+      { title: 'Smart Gift Finder Under $25', desc: 'Filter affordable, crowd-pleasing gifts across Under $10, $10–$20, and $20–$25 tiers.', href: '#gifts' },
+      { title: 'Charades 60s Timer & Bingo', desc: 'Instant holiday party games with live scoring and printable Bingo boards.', href: '#tools' },
+      { title: 'Official Nice List Certificate', desc: 'Type any child’s name and print a crisp gold-bordered certificate straight from Santa.', href: '#tools' },
+      { title: 'Movie Spin-the-Wheel', desc: 'Stop debating what to watch—spin the interactive wheel and let fate decide tonight’s film.', href: '#tools' }
+    ];
+    let slideIdx = 0;
+    function renderSlide() {
+      document.getElementById('carousel-counter').textContent = `0${slideIdx + 1} / 0${slides.length}`;
+      document.getElementById('carousel-title').textContent = slides[slideIdx].title;
+      document.getElementById('carousel-desc').textContent = slides[slideIdx].desc;
+      document.getElementById('carousel-link').href = slides[slideIdx].href;
+    }
+    document.getElementById('prev-slide').onclick = () => { slideIdx = (slideIdx - 1 + slides.length) % slides.length; renderSlide(); };
+    document.getElementById('next-slide').onclick = () => { slideIdx = (slideIdx + 1) % slides.length; renderSlide(); };
+
+    // --- Advent Calendar ---
+    const adventData = [
+      'Hot Cocoa Tip: Add a pinch of sea salt and cinnamon.',
+      'Movie Night: Watch Elf with buttered popcorn.',
+      'Kindness Idea: Text someone you haven’t spoken to in months.',
+      'Gift Hack: Printable IOU vouchers save late deliveries.',
+      'Trivia Fact: Jingle Bells was written for Thanksgiving!',
+      'Cozy Pick: Light a pine candle and play Lo-Fi carols.'
+    ];
+    const adventGrid = document.getElementById('advent-grid');
+    adventData.forEach((txt, i) => {
+      const box = document.createElement('div');
+      box.className = 'advent-box';
+      box.innerHTML = `<div class="num">0${i + 1}</div><small>Tap to Open</small>`;
+      box.onclick = () => {
+        box.classList.add('opened');
+        box.querySelector('small').textContent = 'Opened';
+        document.getElementById('advent-message').textContent = `Day 0${i + 1}: ${txt}`;
+      };
+      adventGrid.appendChild(box);
+    });
+
+    // --- Gift Finder ---
+    const gifts = [
+      { title: 'Tree Hut Vanilla Sugar Scrub', price: 8, tier: 'under10', icon: '🧴', link: 'https://www.amazon.com/s?k=Tree+Hut+Vanilla+Shea+Sugar+Scrub' },
+      { title: "Burt's Bees Tips & Toes Kit", price: 9, tier: 'under10', icon: '🎁', link: 'https://www.amazon.com/s?k=Burt%27s+Bees+Tips+and+Toes+Kit' },
+      { title: 'Etekcity Digital Kitchen Scale', price: 9.99, tier: 'under10', icon: '⚖️', link: 'https://www.amazon.com/s?k=Etekcity+Food+Kitchen+Scale' },
+      { title: 'Magnetic Measuring Spoons', price: 9.99, tier: 'under10', icon: '🥄', link: 'https://www.amazon.com/s?k=Spring+Chef+Magnetic+Measuring+Spoons' },
+      { title: 'Festive Ceramic Cocoa Mug', price: 9.50, tier: 'under10', icon: '☕', link: 'https://www.amazon.com/s?k=Christmas+ceramic+coffee+mug' },
+      { title: 'Murdle: Volume 1 Puzzle Book', price: 12, tier: '10to20', icon: '📘', link: 'https://www.amazon.com/s?k=Murdle+Volume+1+book' },
+      { title: 'LEGO Creator Retro Camera', price: 16, tier: '10to20', icon: '📷', link: 'https://www.amazon.com/s?k=LEGO+Creator+3+in+1+Retro+Camera' },
+      { title: 'Anker 20W USB-C Charger Kit', price: 16.99, tier: '10to20', icon: '🔌', link: 'https://www.amazon.com/s?k=Anker+20W+USB+C+charger' },
+      { title: 'The Chameleon Board Game', price: 17, tier: '10to20', icon: '🎲', link: 'https://www.amazon.com/s?k=The+Chameleon+board+game' },
+      { title: 'Glass Water Bottle w/ Sleeve', price: 14.99, tier: '10to20', icon: '🥤', link: 'https://www.amazon.com/s?k=Tree+Hut+Vanilla+Shea+Sugar+Scrub0' },
+      { title: 'LEGO Botanicals Plum Blossom', price: 24, tier: '20to25', icon: '🌸', link: 'https://www.amazon.com/s?k=Tree+Hut+Vanilla+Shea+Sugar+Scrub1' },
+      { title: 'Sol de Janeiro Jet Set', price: 24, tier: '20to25', icon: '✨', link: 'https://www.amazon.com/s?k=Tree+Hut+Vanilla+Shea+Sugar+Scrub2' },
+      { title: 'Simple Modern 40oz Tumbler', price: 24.99, tier: '20to25', icon: '🧊', link: 'https://www.amazon.com/s?k=Tree+Hut+Vanilla+Shea+Sugar+Scrub3' },
+      { title: 'Portable Waterproof Speaker', price: 22.99, tier: '20to25', icon: '🔊', link: 'https://www.amazon.com/s?k=Tree+Hut+Vanilla+Shea+Sugar+Scrub4' }
+    ];
+    let currentFilter = 'all';
+    function renderGifts() {
+      const q = document.getElementById('gift-search').value.toLowerCase();
+      const filtered = gifts.filter(g => (currentFilter === 'all' || g.tier === currentFilter) && g.title.toLowerCase().includes(q));
+      const grid = document.getElementById('gift-grid');
+      grid.innerHTML = filtered.map(g => `
+        <div class="gift-card">
+          <div>
+            <div class="gift-thumb"><span style="font-size:2.6rem;">${g.icon}</span></div>
+            <h3 style="font-size:1.3rem; margin-top:0.75rem;">${g.title}</h3>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="gift-price">$${g.price.toFixed(2)}</span>
+            <a href="${g.link}" class="btn-outline" style="padding:0.4rem 0.9rem; font-size:0.7rem;" target="_blank" rel="noopener">View &rarr;</a>
+          </div>
+        </div>
+      `).join('');
+    }
+    document.querySelectorAll('.filter-bar .chip').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.filter-bar .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderGifts();
+      };
+    });
+    document.getElementById('gift-search').addEventListener('input', renderGifts);
+    renderGifts();
+
+    // --- Tabs ---
+    document.querySelectorAll('.tabs .chip').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tabs .chip').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      };
+    });
+
+    // --- Charades ---
+    const words = ['Snowman', 'Reindeer', 'Wrapping Gifts', 'Santa Chimney', 'Gingerbread', 'Ice Skating', 'Mistletoe'];
+    let cTimer;
+    document.getElementById('new-charades-btn').onclick = () => {
+      clearInterval(cTimer);
+      document.getElementById('charades-word').textContent = words[Math.floor(Math.random() * words.length)];
+      let sec = 60;
+      document.getElementById('charades-timer').textContent = 'Time: 60s';
+      cTimer = setInterval(() => {
+        sec--;
+        document.getElementById('charades-timer').textContent = sec > 0 ? `Time: ${sec}s` : 'Time Up!';
+        if (sec <= 0) clearInterval(cTimer);
+      }, 1000);
+    };
+
+    // --- Trivia ---
+    const trivia = [
+      { q: 'Which song was originally written for Thanksgiving?', opts: ['Jingle Bells', 'Silent Night', 'Frosty'], ans: 0 },
+      { q: 'How many reindeer pull Santa’s sleigh (with Rudolph)?', opts: ['8', '9', '10'], ans: 1 }
+    ];
+    let tIdx = 0, score = 0;
+    function loadTrivia() {
+      const item = trivia[tIdx % trivia.length];
+      document.getElementById('trivia-q').textContent = item.q;
+      const box = document.getElementById('trivia-opts');
+      box.innerHTML = '';
+      item.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.className = 'btn-outline';
+        b.textContent = o;
+        b.onclick = () => {
+          if (i === item.ans) score++;
+          document.getElementById('trivia-score').textContent = 'Score: ' + score;
+          tIdx++; loadTrivia();
+        };
+        box.appendChild(b);
+      });
+    }
+    loadTrivia();
+
+    // --- Bingo ---
+    const bingoItems = ['Eggnog','Santa Hat','Snowflake','Ugly Sweater','Candy Cane','Hot Cocoa','Jingle Bells','Fireplace','Elf','Wreath','Ornament','Mistletoe','FREE','Reindeer','Gift Bow','Cookie','Carol','Tinsel','Stocking','Sleigh','Pinecone','Star','Bell','Holly','Snowman'];
+    document.getElementById('bingo-grid').innerHTML = bingoItems.map(t => `<div class="bingo-cell" onclick="this.classList.toggle('marked')">${t}</div>`).join('');
+
+    // --- Secret Santa ---
+    document.getElementById('match-santa-btn').onclick = () => {
+      const names = document.getElementById('santa-names').value.split('\n').map(n => n.trim()).filter(Boolean);
+      if (names.length < 2) { document.getElementById('santa-results').textContent = 'Enter at least 2 names.'; return; }
+      const shuffled = [...names].sort(() => Math.random() - 0.5);
+      document.getElementById('santa-results').innerHTML = shuffled.map((n, i) => `${n} &rarr; <strong>${shuffled[(i + 1) % shuffled.length]}</strong>`).join('<br>');
+    };
+
+    // --- Printable Helpers ---
+    document.getElementById('iou-to').oninput = e => document.getElementById('iou-to-out').textContent = e.target.value || 'Sarah';
+    document.getElementById('iou-gift').oninput = e => document.getElementById('iou-gift-out').textContent = e.target.value || 'A Special Gift on the Way';
+    document.getElementById('nice-name').oninput = e => document.getElementById('nice-name-out').textContent = e.target.value || 'Chloe Miller';
+    function printElement(id) {
+      document.querySelectorAll('.print-active').forEach(el => el.classList.remove('print-active'));
+      document.getElementById(id).classList.add('print-active');
+      window.print();
+    }
+
+    // --- Santa Tracker ---
+    const stops = [
+      'Currently over Northern Europe — rooftops checked!',
+      'Flying across the Atlantic toward New York City.',
+      'Cruising past the North Pole for a quick carrot refill.',
+      'Spotted over London with reindeer bells ringing.'
+    ];
+    let stopIdx = 0;
+    document.getElementById('update-tracker-btn').onclick = () => {
+      stopIdx = (stopIdx + 1) % stops.length;
+      document.getElementById('santa-status').textContent = stops[stopIdx];
+    };
+
+    // --- Hosting Calc ---
+    function updateHosting() {
+      const g = Math.max(1, parseInt(document.getElementById('guest-count').value || '8', 10));
+      document.getElementById('hosting-output').innerHTML = `
+        <div class="card"><div class="serif" style="font-size:1.8rem; color:var(--gold);">${(g * 1.2).toFixed(1)} lbs</div><small>Main Roast / Turkey</small></div>
+        <div class="card"><div class="serif" style="font-size:1.8rem; color:var(--gold);">${Math.ceil(g / 6)}</div><small>Holiday Pies</small></div>
+        <div class="card"><div class="serif" style="font-size:1.8rem; color:var(--gold);">${(g * 0.75).toFixed(1)} L</div><small>Drinks &amp; Cocoa</small></div>
+      `;
+    }
+    document.getElementById('guest-count').addEventListener('input', updateHosting);
+    updateHosting();
+
+    // --- Movie Wheel ---
+    const movies = ['Home Alone', 'Elf', 'The Polar Express', 'The Grinch', 'Klaus', 'Die Hard'];
+    const wCanvas = document.getElementById('movie-wheel');
+    const wCtx = wCanvas.getContext('2d');
+    const colors = ['#7f1d1d', '#132a1e', '#2c251d', '#8a6d3b', '#1e293b', '#3f1d2e'];
+    let angle = 0;
+    function drawWheel() {
+      const r = 140, step = (Math.PI * 2) / movies.length;
+      wCtx.clearRect(0, 0, 280, 280);
+      movies.forEach((m, i) => {
+        wCtx.beginPath();
+        wCtx.moveTo(r, r);
+        wCtx.arc(r, r, r - 4, angle + i * step, angle + (i + 1) * step);
+        wCtx.fillStyle = colors[i];
+        wCtx.fill();
+        wCtx.save();
+        wCtx.translate(r, r);
+        wCtx.rotate(angle + i * step + step / 2);
+        wCtx.fillStyle = '#f5f0e6';
+        wCtx.font = '12px Inter, sans-serif';
+        wCtx.fillText(m, 34, 4);
+        wCtx.restore();
+      });
+    }
+    drawWheel();
+    document.getElementById('spin-wheel-btn').onclick = () => {
+      const spin = Math.random() * 6 + 10;
+      angle += spin;
+      drawWheel();
+      const pick = movies[Math.floor(Math.random() * movies.length)];
+      document.getElementById('movie-result').textContent = 'Tonight’s Pick: ' + pick;
+    };
+  </script>
+
+  <!-- Digital Party Pack Preview Modal -->
+  <div class="pack-modal-backdrop" id="pack-modal-backdrop" onclick="if(event.target===this) closePackModal();">
+    <div class="pack-modal">
+      <h3>🎄 2026 Digital Holiday Party Pack ($2.99)</h3>
+      <p>Instant downloadable PDF bundle ready for your Christmas &amp; New Year's Eve party:</p>
+      <ul>
+        <li>30 Holiday Trivia &amp; Music Quiz Questions (with Answer Key)</li>
+        <li>Printable Holiday Bingo Cards (12 Unique Boards)</li>
+        <li>Official "Nice List" Personalized Certificate Template</li>
+        <li>Secret Santa Wish-List &amp; Budget Tracker Sheet</li>
+      </ul>
+      <div class="pack-modal-actions">
+        <a class="btn-primary" href="https://gumroad.com" target="_blank" rel="noopener">Get on Gumroad →</a>
+        <button class="btn-outline" type="button" onclick="closePackModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fancy Red Icy Christmas Cursor -->
+  <div class="xmas-cursor-dot" id="xmas-cursor-dot"></div>
+  <div class="xmas-cursor-ring" id="xmas-cursor-ring"></div>
+
+  <script>
+    function openPackModal() {
+      document.getElementById('pack-modal-backdrop').classList.add('open');
+    }
+    function closePackModal() {
+      document.getElementById('pack-modal-backdrop').classList.remove('open');
+    }
+
+    // === Fancy Red Icy Christmas Cursor & Sparkle Trail ===
+    (function() {
+      const dot = document.getElementById('xmas-cursor-dot');
+      const ring = document.getElementById('xmas-cursor-ring');
+      if (!dot || !ring || window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+
+      let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+      let ringX = mouseX, ringY = mouseY;
+      let lastTrail = 0;
+      const glyphs = ['❄', '✦', '✧', '•', '❅'];
+      const colors = ['#bae6fd', '#ff4d5a', '#ffffff', '#7dd3fc', '#fda4af'];
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = mouseX + 'px';
+        dot.style.top = mouseY + 'px';
+
+        const now = performance.now();
+        if (now - lastTrail > 38) {
+          lastTrail = now;
+          const p = document.createElement('span');
+          p.className = 'xmas-cursor-particle';
+          p.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+          p.style.left = (mouseX + (Math.random() - 0.5) * 14) + 'px';
+          p.style.top = (mouseY + (Math.random() - 0.5) * 14) + 'px';
+          p.style.color = colors[Math.floor(Math.random() * colors.length)];
+          p.style.fontSize = (9 + Math.random() * 9) + 'px';
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 860);
+        }
+      });
+
+      function animateRing() {
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        ring.style.left = ringX + 'px';
+        ring.style.top = ringY + 'px';
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest('a, button, input, select, textarea, .gift-card, .carousel-box')) {
+          ring.classList.add('is-hovering');
+        } else {
+          ring.classList.remove('is-hovering');
+        }
+      });
+
+      window.addEventListener('click', (e) => {
+        for (let i = 0; i < 8; i++) {
+          const b = document.createElement('span');
+          b.className = 'xmas-cursor-burst';
+          const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.3;
+          const dist = 24 + Math.random() * 24;
+          b.style.left = e.clientX + 'px';
+          b.style.top = e.clientY + 'px';
+          b.style.background = i % 2 === 0 ? '#ff3b4f' : '#bae6fd';
+          b.style.boxShadow = i % 2 === 0 ? '0 0 8px #ff3b4f' : '0 0 8px #bae6fd';
+          b.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+          b.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+          document.body.appendChild(b);
+          setTimeout(() => b.remove(), 560);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
